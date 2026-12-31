@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="agh-shade" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M0 3L3 0M2 4L4 2" stroke-width=".55" opacity=".64"/>
+    </pattern>
+    <pattern id="agh-dentils" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M1 0v3.5h2.5V0" stroke-width=".7"/>
+    </pattern>
+    <g id="agh-glass" stroke-width=".64">
+      <rect x="-4.2" width="8.4" height="17.5" fill="currentColor" fill-opacity=".09"/>
+      <path d="M-4.2 4h8.4M0 0v17.5M-3.1 16V1h7" opacity=".7"/>
+      <path d="M1 9l2-2m-5.5 8L3 9.5" opacity=".32"/>
+    </g>
+    <g id="agh-bay">
+      <path d="M-6.2 251v-89h12.4v89" stroke-width=".65"/>
+      <path d="M-6.2 251v-89h12.4l-1.6 1.7H-5V251Z" stroke="none" fill="currentColor" opacity=".25"/>
+      <rect x="-4.5" y="146" width="9" height="10" stroke-width=".68"/>
+      <path d="M-3 155v-7.5h7.5M0 148v7.5" stroke-width=".55"/>
+      <use href="#agh-glass" y="169"/>
+      <use href="#agh-glass" y="200"/>
+      <use href="#agh-glass" y="231"/>
+      <rect x="-3.8" y="260" width="7.6" height="12" fill="url(#agh-shade)" stroke-width=".72"/>
+      <path d="M0 260v12m-4-9h8" stroke-width=".55"/>
+    </g>
+    <g id="agh-end-window">
+      <rect x="-7.5" width="15" height="18" stroke-width=".8" fill="currentColor" fill-opacity=".09"/>
+      <path d="M-2.5 0v18m5-18v18m-10-13h15m-14 12V1h13" stroke-width=".58"/>
+    </g>
+    <g id="agh-wing">
+      <path d="M24 136v145h201V136" fill="currentColor" fill-opacity=".024"/>
+      <path d="M24 253h201v28H24z" fill="url(#agh-shade)" opacity=".32"/>
+      <path d="M24 252h201M24 254h201M24 278h201M60 136v145M24 160h201M24 192h201M24 223h201" stroke-width=".5" opacity=".58"/>
+      <path d="M219 136h6v144h-6" fill="url(#agh-shade)" stroke="none"/>
+      <path d="M20 130h44v3H20zm2 3h40v3H22zm2 3h36v3H24zM64 132h161v3H64m-2 0v3h163m-165 0v3h165"/>
+      <path d="M24 134h37m1 2.5h163M24 140h36M60 142h165" opacity=".72" stroke-width=".45"/>
+      <path d="M25 129v-3h35v3m0-2h162v4" opacity=".56"/>
+      <path d="M31 251v-89h22v89M32 251v-88h20M34 146h16v10H34zM39 146v10m6-10v10M38 260h-5v12h7v-12h-2m5 0h7v12h-7z" stroke-width=".74"/>
+      <use href="#agh-end-window" x="42" y="169"/>
+      <use href="#agh-end-window" x="42" y="200"/>
+      <use href="#agh-end-window" x="42" y="231"/>
+      <use href="#agh-bay" x="68.25"/>
+      <use href="#agh-bay" x="84.75"/>
+      <use href="#agh-bay" x="101.25"/>
+      <use href="#agh-bay" x="117.75"/>
+      <use href="#agh-bay" x="134.25"/>
+      <use href="#agh-bay" x="150.75"/>
+      <use href="#agh-bay" x="167.25"/>
+      <use href="#agh-bay" x="183.75"/>
+      <use href="#agh-bay" x="200.25"/>
+      <use href="#agh-bay" x="216.75"/>
+      <path d="M22 251h203v2H22zm1 29h202v3H23z" stroke-width="1.15"/>
+    </g>
+    <g id="agh-column">
+      <path d="M-4 153l-1.15 99h10.3L4 153" stroke-width="1.25"/>
+      <path d="M-2.6 154l-1 97M-1 154l-.25 97M1 154l.25 97M2.6 154l1 97M-4 155h8m-8 2h8m-9 92H5" stroke-width=".7" opacity=".88"/>
+      <path d="M-5 153h10l2-6H-7ZM-8 144H8v2H-8Zm1.5 110h13v-2h-13Zm-1 0h15v3h-15Z"/>
+      <path d="M-5.9 149q1 1 .1 1.6t-1.8-1.1q0-2 2-2.3a2.9 2.9 0 1 1-2.3 4m13.8-2.2q-1 1-.1 1.6t1.8-1.1q0-2-2-2.3a2.9 2.9 0 1 0 2.3 4M-2 149h4m-3 2h2" stroke-width=".75"/>
+    </g>
+    <g id="agh-entry">
+      <rect x="-9" y="154" width="18" height="101" fill="url(#agh-shade)"/>
+      <path d="M-10 151h20v2h-20zM-9 224h18v3H-9zM-10 255h20v2h-20z"/>
+      <path d="M-7 223v-67H7v67M-2.5 156v67m5-67v67M-7 161H7m-14 10H7m-14 5H7m-14 10H7m-14 5H7m-14 10H7m-14 5H7m-14 10H7M-8 172H8m-16 15H8m-16 15H8m-16 15H8" stroke-width=".7"/>
+      <path d="M-7 255v-26H7v26m-14-20H7m-7-6v26m-5-17h3v11h-3zm7 0h3v11H2z" stroke-width=".8"/>
+    </g>
+    <g id="agh-plinth">
+      <path d="M222 284v-17h19v17zm-1-20h21v3h-21zm2.5 0v-2h14v2M220 284v-2h23v2z"/>
+      <path d="M224 281v-12h15v12z" fill="url(#agh-shade)" stroke-width=".62"/>
+    </g>
+    <g id="agh-cross" stroke-width=".75">
+      <path d="M-6 0H6M0-6V6"/>
+      <circle r="2" stroke-width=".52"/>
+    </g>
+  </defs>
+
+  <!-- Drafting guides and dimension marks -->
+  <g opacity=".46" stroke-width=".6">
+    <path d="M300 10v317M225 64v243M375 64v243M7 105h585M9 284h582M25 118V90m550 28V90" stroke-dasharray="7 3 1 3"/>
+    <path d="M24 288v34m36-34v21m165-21v21m150-21v21m165-21v21m36-21v34M18 303h564M20 317h560M225 84h150M12 128v158m576-158v158"/>
+    <path d="M21 306l6-6m30 6 6-6m159 6 6-6m144 6 6-6m159 6 6-6m30 6 6-6M21 320l6-6m546 6 6-6M222 87l6-6m144 6 6-6M8 130h8m-8 153h8m568-153h8m-8 153h8" stroke-width="1.15"/>
+    <use href="#agh-cross" x="24" y="105"/>
+    <use href="#agh-cross" x="576" y="105"/>
+    <use href="#agh-cross" x="300" y="317"/>
+    <path d="M151 115h50l60-60h20m168 60h-50l-60-60h-20"/>
+    <circle cx="151" cy="115" r="1.45" fill="currentColor"/>
+    <circle cx="449" cy="115" r="1.45" fill="currentColor"/>
+  </g>
+
+  <!-- Wings, main pavilion, cornice and parapet -->
+  <use href="#agh-wing"/>
+  <use href="#agh-wing" transform="translate(600) scale(-1 1)"/>
+  <path d="M225 111v141h22V144h106v108h22V111z" fill="currentColor" fill-opacity=".04" stroke-width="1.25"/>
+  <path d="M225 252h22v6m106 0v-6h22m-150 0v11m150-11v11M227 145v103m146-103v103M225 144h22m106 0h22" stroke-width=".62" opacity=".68"/>
+  <path d="M220 99h160v3H220zm2 3h156v3H222zm3 8h150v2H225zm2-11V89h146v10m-147-10v-2h148v2Z" stroke-width="1.2"/>
+  <rect x="225" y="105" width="150" height="5" fill="url(#agh-dentils)" stroke-width=".66"/>
+  <path d="M225 113h150M224 103h152M228 91h144M227 97h146" stroke-width=".6"/>
+  <path d="M266 87V73h68v14m-70-14v-3h72v3zM283 70v-3h34v3m-51 5h68m-66 10h64"/>
+  <path d="M266 75h68v3h-68" fill="url(#agh-shade)" stroke="none"/>
+
+  <!-- Seated figure above the entrance -->
+  <g stroke-width="1.1">
+    <path d="M287 67l1-18q1-5 6-6l1-3-1-6 1-4 1-2 2 2 2-3 2 3 2-2-.5 6 1 4-2 5q6 1 7 6l1 3 4-1 2 4-5 2 1 10z" fill="currentColor" fill-opacity=".11"/>
+    <path d="M296 34l1 5 2 2 2-2 1-5m-6-2h7m-8 10 5 5 3-4m-12 5 1 8 6-2 2-6m-2 6 6 2 7-3m-6-7-1 10M288 65l5-9m-2 11 5-11-2 11m4-10 1 10m2-10 3 10m0-11 4 11m-2-11 4 4 2-4m-17-10 2 5" stroke-width=".82"/>
+  </g>
+
+  <!-- Portico -->
+  <path d="M247 144h106v112H247z" stroke-width=".7" fill="currentColor" fill-opacity=".08"/>
+  <use href="#agh-entry" x="270"/>
+  <use href="#agh-entry" x="300"/>
+  <use href="#agh-entry" x="330"/>
+  <use href="#agh-column" x="255"/>
+  <use href="#agh-column" x="285"/>
+  <use href="#agh-column" x="315"/>
+  <use href="#agh-column" x="345"/>
+  <path d="M246 257h108v3h-108zM246 260h108v3H246zm1 3h106v3H247zm0 6h106m-106 3h106m-106 3h106m-106 3h106m-106 3h106M246 266v18m108-18v18"/>
+  <use href="#agh-plinth" x="5"/>
+  <use href="#agh-plinth" transform="translate(595) scale(-1 1)"/>
+  <g stroke-width="1.05" fill="currentColor" fill-opacity=".12" stroke-linecap="square">
+    <path transform="translate(5)" d="M223 262l4-13-5-7 2-6 2 1-1 5 4 2-1-4 4-1v5l5-5 2 1-5 8 4 13-3 1-5-9-4 9Z"/>
+    <path transform="translate(5)" d="M221 233l7 10m7-7 6 5m-15 2 5 5-2 4m9-14-7 10"/>
+    <path transform="translate(-5)" d="M359 262l5-12-2-6 2-6 4-2 1-4 4 1-1 5 4 3 2 9h-3l-2-5v6l4 11h-4l-5-9-5 9zm7-19-1 4 4 4m-2-10 3 5m-10 4 20 9m-3-5 2 4-5 2"/>
+  </g>
+  <path d="M16 284h568" stroke-width="1.6"/>
+  <path d="M40 288h520" opacity=".42"/>
+</svg>
