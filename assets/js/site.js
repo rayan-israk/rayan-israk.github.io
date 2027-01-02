@@ -142,7 +142,7 @@ function initClock() {
   tick();
 }
 
-// Both viewers work with buttons, arrow keys and horizontal touch gestures.
+// The photo viewer works with buttons, arrow keys and horizontal touch gestures.
 function bindSlides(root, surface, step) {
   const previous = $(".previous", root);
   const next = $(".next", root);
@@ -165,27 +165,6 @@ function bindSlides(root, surface, step) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     origin = null;
   }, { passive: true });
-}
-
-function initIllustrations() {
-  const image = $("#drawing");
-  const figures = [
-    { name: $(".drawing-name").textContent, src: image.src, srcset: image.srcset, alt: image.alt },
-    { name: "Space telescope", src: "assets/images/telescope.webp", alt: "A space telescope with two extended solar panels" },
-    { name: "Film camera", src: "assets/images/camera.webp", alt: "A film camera with an extended lens and mechanical controls" }
-  ];
-  let slide = 0;
-  bindSlides($(".blueprint"), $(".drawing"), delta => {
-    slide = (slide + delta + figures.length) % figures.length;
-    const figure = figures[slide];
-    image.srcset = figure.srcset || "";
-    image.src = figure.src;
-    image.alt = figure.alt;
-    image.classList.toggle("flat", slide !== 0);
-    $(".figure-number").textContent = "Fig. " + String(slide + 1).padStart(2, "0");
-    $(".drawing-name").textContent = figure.name;
-    revealImage(image, delta);
-  });
 }
 
 function revealImage(image, direction) {
@@ -327,7 +306,6 @@ initNavigation();
 initPageMotion();
 initContact();
 if ($("#local-time")) initClock();
-if ($("#drawing")) initIllustrations();
 if ($("dialog")) initDialogs();
 if ($("#project-template")) initProjects();
 if ($("#photo-template")) initGallery();

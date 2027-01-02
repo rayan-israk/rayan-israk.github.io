@@ -21,6 +21,7 @@ Open [the local site](http://127.0.0.1:3000/) in a browser. Stop the server with
 | What to change | Where to edit |
 | --- | --- |
 | Name, introduction and biography | [index.html](index.html) and [about.html](about.html) |
+| Robotic arm | Change the three block links, icons and labels in [index.html](index.html). The model and motion are in [arm.js](assets/js/arm.js) and its layout is in [arm.css](assets/css/arm.css). |
 | Education | Edit the degree and its status in [education.html](education.html). The timeline works without study dates. |
 | Technical and professional skills | Edit the three articles in [skills.html](skills.html). Keep the language and skill fields in the Person JSON-LD in `index.html` in sync. |
 | Leadership | Edit the NIV founding date, mission, responsibilities and organisation link in [experience.html](experience.html). |
@@ -31,6 +32,12 @@ Open [the local site](http://127.0.0.1:3000/) in a browser. Stop the server with
 | Logo | [assets/images/mark.svg](assets/images/mark.svg) supplies the Ri monogram in the header, footer and browser tab. When replacing it, update the version in the `?v=ri` suffix on all nine pages to refresh cached icons. |
 | Theme selection | [assets/js/theme.js](assets/js/theme.js) sets `data-rayan-mode` on the root element before the first paint. Keep the script immediately after the stylesheet in the head, without `defer` or `async`. When changing the theme, update the script and stylesheet versions on all nine pages to refresh browser caches. |
 | Kraków time and interactive controls | [assets/js/site.js](assets/js/site.js). The clock uses `Europe/Warsaw` and automatically follows daylight saving time. |
+
+### Homepage robotic arm
+
+Move the pointer or drag on the arm to guide its gripper. Choose Projects, Skills or Photos to lift a block and open the corresponding page. You can also tab to a block, switch blocks with the arrow keys and press Enter. Escape cancels a pickup. The pause button stops tracking and leaves the links usable. With reduced motion enabled, tracking starts paused.
+
+The arm uses a 2D canvas to draw the model in JavaScript. Only the homepage loads it. Each block is an ordinary relative link with the class `cargo`. Keep the `--slot` value when changing the label, SVG icon or destination so the block stays over its pad. If you move a slot, update its matching pad in the workbench SVG. After changing the design, refresh [the project thumbnail](assets/images/site-preview.webp) and the homepage screenshots.
 
 ### Résumé and personal details
 
@@ -85,7 +92,7 @@ Save photographs in `assets/images/`. A WebP or JPEG around 1440 pixels wide wor
 
 Your first valid entry replaces the entire sample gallery. The viewer supports swiping, arrow keys and Escape. If a photographer needs attribution, the optional `credit` and `source` fields accept a name and a full source URL.
 
-Set `showExamples` to `false` to hide the sample photographs while your own list is empty. The page will then show a short notice. This setting does not affect the featured project or home page illustrations.
+Set `showExamples` to `false` to hide the sample photographs while your own list is empty. The page will then show a short notice. This setting does not affect the featured project or homepage arm.
 
 ## Publish on GitHub Pages
 
@@ -93,13 +100,13 @@ Set `showExamples` to `false` to hide the sample photographs while your own list
 2. Commit and push the files to your chosen branch.
 3. In the GitHub repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Choose the branch, usually `main`, and the `/ (root)` folder. Save the settings.
-5. Once GitHub finishes deploying, follow the URL shown under Pages. Confirm that the illustrations, fonts and PDF load there.
+5. Once GitHub finishes deploying, follow the URL shown under Pages. Confirm that the robotic arm, fonts and PDF load there.
 
 Use relative paths like `assets/images/photo.webp` in HTML and in the content file. Avoid a leading slash so project subpaths work. Paths inside CSS are relative to the stylesheet itself. Filenames on GitHub Pages are case-sensitive.
 
 ## Checks after an update
 
-The optional [theme regression test](tests/test_theme.py) runs on a temporary local server in desktop and mobile Chromium. Run `python3 tests/test_theme.py` with Python Playwright and Chromium installed. To set up a test environment, run `python3 -m pip install playwright` and `python3 -m playwright install chromium` in a virtual environment. The website itself needs neither tool.
+The optional [theme regression test](tests/test_theme.py) runs on a temporary local server in desktop and mobile Chromium. Run `python3 tests/test_theme.py` with Python Playwright and Chromium installed. To set up a test environment, run `python3 -m pip install playwright` and `python3 -m playwright install chromium` in a virtual environment. The website itself needs neither tool. Run `python3 tests/test_arm.py` to check pointer tracking, pickups, block destinations, keyboard navigation, touch and reduced motion.
 
 - Check the layout on both a small phone and a wide screen. Test the menu, direct links to each page, browser back and forward navigation, and the résumé download.
 - Start in light mode on Projects, visit Home and About, then select dark mode. Refresh About, return to Home and open Education. Refresh again. Check that the page stays dark during the transition and after loading. Repeat in light mode, then try Back and Forward. Check the theme button and browser toolbar too. Repeat on a phone and with browser storage blocked.
@@ -109,7 +116,7 @@ The optional [theme regression test](tests/test_theme.py) runs on a temporary lo
 
 ## Assets and credits
 
-The sky texture was generated for this portfolio. The AGH building and the gears are stylized SVG drawings. The three AI-generated technical illustrations are decorative interpretations of a turbofan engine, space telescope and film camera. They are separate from Rayan’s project work. The portfolio project image is a screenshot of this site.
+The sky texture was generated for this portfolio. The AGH building and the gears are stylized SVG drawings. The homepage arm is drawn from geometry in JavaScript. The earlier turbofan, telescope and camera illustrations are no longer loaded. The portfolio project image is a screenshot of this site.
 
 The sample photographs are by the following photographers and are used under the [Unsplash License](https://unsplash.com/license).
 

@@ -12,10 +12,12 @@
   <meta property="og:description" content="Meet Md Rayan Israk, a mechanical engineering student at AGH University of Krakow, aspiring aerospace engineer and co-founder of Narsingdi Intellectual Venture.">
   <link rel="icon" href="assets/images/mark.svg?v=ri" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/arm.css?v=1">
   <script src="assets/js/theme.js?v=4"></script>
   <script src="assets/js/content.js" defer></script>
-  <script src="assets/js/site.js?v=3" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
+  <script src="assets/js/arm.js?v=1" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -99,18 +101,67 @@
           </div>
         </div>
 
-        <figure class="blueprint" aria-label="Illustrations of my interests" aria-roledescription="carousel">
-          <div class="drawing">
-            <img id="drawing" src="assets/images/turbofan.webp" srcset="assets/images/turbofan-small.webp 864w, assets/images/turbofan.webp 1536w"
-              sizes="(max-width: 760px) 94vw, (max-width: 1440px) 48vw, 710px" width="1536" height="1024" fetchpriority="high"
-              alt="A technical illustration of a turbofan engine showing its fan blades and exposed core">
+        <figure class="arm-kit" aria-label="Interactive robotic arm">
+          <div class="arm-stage">
+            <svg class="workbench" aria-hidden="true" viewBox="0 0 680 482" fill="none">
+              <defs>
+                <pattern id="plane" width="39" height="19.5" patternUnits="userSpaceOnUse" patternTransform="skewX(56)">
+                  <path d="M39 0H0V19.5" stroke="currentColor" opacity=".62"/>
+                </pattern>
+                <radialGradient id="wash"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+                <radialGradient id="ao"><stop stop-color="#000612" stop-opacity=".85"/><stop offset="1" stop-color="#000612" stop-opacity="0"/></radialGradient>
+                <radialGradient id="ambient"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+                <mask id="fade"><ellipse cx="349" cy="414" rx="375" ry="56" fill="url(#wash)"/></mask>
+                <g id="pad">
+                  <ellipse rx="55" ry="18" fill="url(#ambient)"/>
+                  <ellipse rx="42" ry="12" fill="url(#ao)" opacity=".8"/>
+                  <ellipse rx="44" ry="10" stroke="currentColor" opacity=".62"/>
+                  <path d="M-50 0h12m76 0h12" stroke="currentColor"/>
+                </g>
+                <g id="plus" stroke="currentColor"><path d="M-5 0h10M0-5v10"/></g>
+              </defs>
+              <g class="axis" opacity=".55">
+                <path d="M237 217A243 243 0 0 1 596 104M604 115A243 243 0 0 1 644 222" stroke="currentColor" stroke-dasharray="2 7" opacity=".58"/>
+                <path d="M262 164A240 240 0 0 1 613 134" stroke="currentColor" opacity=".22"/>
+                <use href="#plus" x="86" y="106"/><use href="#plus" x="57" y="286"/>
+                <use href="#plus" x="632" y="121"/><use href="#plus" x="610" y="311"/>
+              </g>
+              <rect x="0" y="346" width="680" height="132" mask="url(#fade)" fill="url(#plane)"/>
+              <ellipse cx="513" cy="412" rx="172" ry="42" fill="url(#ambient)" opacity=".5"/>
+              <ellipse cx="520" cy="412" rx="152" ry="35" fill="url(#ao)"/>
+              <ellipse cx="510" cy="412" rx="128" ry="27" stroke="currentColor" opacity=".56"/>
+              <ellipse cx="510" cy="412" rx="139" ry="31" stroke="currentColor" opacity=".49" stroke-dasharray="6 7"/>
+              <use href="#pad" x="110" y="419"/><use href="#pad" x="226" y="419"/><use href="#pad" x="342" y="419"/>
+            </svg>
+            <canvas class="robot" width="1360" height="964" aria-hidden="true"></canvas>
+            <svg class="tracking" viewBox="0 0 680 482" fill="none" aria-hidden="true">
+              <g class="aim" transform="translate(156 248)" stroke="currentColor" stroke-width="1.5">
+                <circle r="13" opacity=".7"/><path d="M-18 0h9M9 0h9M0 -18v9M0 9v9"/>
+                <circle r="3" fill="currentColor"/>
+              </g>
+            </svg>
+            <a class="cargo" href="projects.html" style="--slot:110">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.3c0-.9.7-1.6 1.6-1.6H10l2.4 2.8h7.1c1 0 1.6.7 1.6 1.6v10.5c0 .9-.6 1.6-1.6 1.6H4.6c-.9 0-1.6-.7-1.6-1.6Z"/><path d="M3 10h18"/></svg>
+              <span>Projects</span>
+            </a>
+            <a class="cargo" href="skills.html" style="--slot:226">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.8 7.5-5 4.5 5 4.5M17.2 7.5l5 4.5-5 4.5M14.4 4.4 9.6 19.6"/></svg>
+              <span>Skills</span>
+            </a>
+            <a class="cargo" href="photography.html" style="--slot:342" aria-label="Photography">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.6a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4.3"/></svg>
+              <span>Photos</span>
+            </a>
           </div>
-          <figcaption class="drawing-controls">
-            <button type="button" class="icon-button ring previous" aria-label="Previous illustration" hidden><svg class="icon left" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <span class="drawing-title" aria-live="polite" aria-atomic="true">
-              <span class="figure-number">Fig. 01</span><span class="drawing-name">Turbofan engine</span>
+          <figcaption class="arm-caption">
+            <button type="button" class="track-toggle icon-button ring" title="Pause tracking" aria-label="Pause tracking">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="stop" d="M6.5 4H10v16H6.5zM14 4h3.5v16H14z"/><path class="start" d="M6 3.8 20 12 6 20.2Z"/></svg>
+            </button>
+            <span class="arm-instruction">
+              <span class="move-note">Move your cursor</span><span class="tap-note">Drag to move</span><span class="paused-note">Tracking paused</span>
             </span>
-            <button type="button" class="icon-button ring next" aria-label="Next illustration" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="sep"></span>
+            <span class="arm-action">Select a block to explore</span>
           </figcaption>
         </figure>
       </div>
