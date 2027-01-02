@@ -28,6 +28,8 @@ Open [the local site](http://127.0.0.1:3000/) in a browser. Stop the server with
 | Résumé | Replace [md-rayan-israk-resume.pdf](assets/documents/md-rayan-israk-resume.pdf) with your own PDF using the same filename. Refresh the preview image in [resume.html](resume.html) as described below. |
 | Search and sharing text | Edit the title, description, author and Open Graph tags on each page. The Person JSON-LD lives in `index.html`. Add a canonical URL for each page when you know your public domain. |
 | Colours, typography and layout | [assets/css/style.css](assets/css/style.css). The two palettes are at the top. |
+| Logo | [assets/images/mark.svg](assets/images/mark.svg) supplies the Ri monogram in the header, footer and browser tab. When replacing it, update the version in the `?v=ri` suffix on all nine pages to refresh cached icons. |
+| Theme selection | [assets/js/theme.js](assets/js/theme.js) applies the saved theme before the page appears. Keep its script in the head immediately after the stylesheet. |
 | Kraków time and interactive controls | [assets/js/site.js](assets/js/site.js). The clock uses `Europe/Warsaw` and automatically follows daylight saving time. |
 
 ### Résumé and personal details
@@ -96,7 +98,7 @@ Use relative paths like `assets/images/photo.webp` in HTML and in the content fi
 ## Checks after an update
 
 - Check the layout on both a small phone and a wide screen. Test the menu, direct links to each page, browser back and forward navigation, and the résumé download.
-- Switch themes, reload and verify that the choice persists when local storage is available.
+- Switch themes, follow a menu link, reload and use Back and Forward. The page and browser toolbar should keep the selected colours. Try the same steps on a phone. The site uses local storage when available, then falls back to session storage or the current tab’s navigation history. Older browsers that block storage and lack the Navigation API carry the choice in a theme parameter on internal links.
 - Tab through the controls. Open the project and photo dialogs with Enter, use the arrow keys to change images, and close with Escape.
 - Check that new photographs have alt text and that all external URLs work. Confirm the browser console shows no missing resources.
 - Set your operating system to reduce motion to check the static version of the transitions.

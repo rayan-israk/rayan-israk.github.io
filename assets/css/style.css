@@ -67,7 +67,7 @@
 
 /* Shared layout ------------------------------------------------------------ */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+html { background-color: var(--page); scroll-behavior: smooth; scroll-padding-top: var(--header); }
 body {
   min-height: 100vh;
   min-height: 100svh;

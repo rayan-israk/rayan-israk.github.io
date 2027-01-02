@@ -49,31 +49,6 @@ function addLinks(container, entries) {
   }
 }
 
-function initTheme() {
-  const root = document.documentElement;
-  const toggle = $(".theme-toggle");
-  function syncTheme() {
-    const dark = root.dataset.theme === "dark";
-    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--page").trim();
-  }
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    syncTheme();
-    try { localStorage.setItem("rayan-theme", root.dataset.theme); } catch {}
-  });
-  syncTheme();
-  // Back/forward cache restores a live document, possibly from before a theme change.
-  window.addEventListener("pageshow", event => {
-    if (!event.persisted) return;
-    try {
-      root.dataset.theme = localStorage.getItem("rayan-theme") === "light" ? "light" : "dark";
-    } catch {}
-    syncTheme();
-  });
-}
-
 function initNavigation() {
   const menu = $(".menu-toggle");
   const nav = $("#navigation");
@@ -114,8 +89,9 @@ function initPageMotion() {
     document.addEventListener("click", event => {
       if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest("a[href$='.html']");
-      if (!link || link.origin !== location.origin || link.target || link.hasAttribute("download")) return;
+      const link = event.target.closest("a[href]");
+      if (!link || link.origin !== location.origin || !link.pathname.endsWith(".html") ||
+          link.target || link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
       event.preventDefault();
       const fade = page.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 150, easing: "ease-in", fill: "forwards"
@@ -345,7 +321,6 @@ function initContact() {
   $(".contact-note").hidden = contact.children.length > 0;
 }
 
-initTheme();
 initNavigation();
 initPageMotion();
 initContact();
