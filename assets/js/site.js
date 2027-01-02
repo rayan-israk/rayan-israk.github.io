@@ -93,12 +93,14 @@ function initPageMotion() {
       if (!link || link.origin !== location.origin || !link.pathname.endsWith(".html") ||
           link.target || link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
       event.preventDefault();
+      // Capture the themed URL before the temporary link value is removed.
+      const target = link.href;
       const fade = page.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: 150, easing: "ease-in", fill: "forwards"
       });
       fade.onfinish = () => {
         window.addEventListener("pageshow", () => fade.cancel(), { once: true });
-        location.assign(link.href);
+        location.assign(target);
       };
     });
   }

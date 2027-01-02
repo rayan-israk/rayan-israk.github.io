@@ -29,7 +29,7 @@ Open [the local site](http://127.0.0.1:3000/) in a browser. Stop the server with
 | Search and sharing text | Edit the title, description, author and Open Graph tags on each page. The Person JSON-LD lives in `index.html`. Add a canonical URL for each page when you know your public domain. |
 | Colours, typography and layout | [assets/css/style.css](assets/css/style.css). The two palettes are at the top. |
 | Logo | [assets/images/mark.svg](assets/images/mark.svg) supplies the Ri monogram in the header, footer and browser tab. When replacing it, update the version in the `?v=ri` suffix on all nine pages to refresh cached icons. |
-| Theme selection | [assets/js/theme.js](assets/js/theme.js) applies the saved theme before the page appears. Keep its script in the head immediately after the stylesheet. |
+| Theme selection | [assets/js/theme.js](assets/js/theme.js) sets the theme before the first paint. Keep it immediately after the stylesheet in the head, without `defer` or `async`. When changing a script, update its version in all nine HTML files to refresh browser caches. |
 | Kraków time and interactive controls | [assets/js/site.js](assets/js/site.js). The clock uses `Europe/Warsaw` and automatically follows daylight saving time. |
 
 ### Résumé and personal details
@@ -41,6 +41,8 @@ The résumé is a separate document. When you change it, save the PDF under its 
 Every page has its own HTML file, heading and metadata. The header and footer links are regular relative URLs that work without a client-side router. When renaming or adding a page, update the header links across the nine HTML files, the footer links to the next page, the page numbers and the `aria-current="page"` attributes. The last page links back home.
 
 The site uses native cross-document View Transitions on supported browsers. Other browsers can use the short click fade in `initPageMotion()` in [site.js](assets/js/site.js). The shared entrance effects and timing are in the motion section at the end of [style.css](assets/css/style.css). The sky layer shifts slightly with a mouse or trackpad. Enabling reduced motion turns off the transitions, depth shift and decorative animation.
+
+The theme button saves your choice in local storage when possible, with session storage as a fallback. Each internal page link passes the visible theme to the next page using a temporary `?theme=dark` or `?theme=light` parameter. The destination applies it once and removes the parameter from the address bar. History entries also track the choice for reloads and Back or Forward. Changes in another tab do not recolour an open page.
 
 The star field is [assets/images/sky.webp](assets/images/sky.webp). Adjust `.sky` in the stylesheet to change its opacity or crop. The grid is a separate layer on `main::after` so it stays aligned as the sky moves.
 
@@ -98,7 +100,7 @@ Use relative paths like `assets/images/photo.webp` in HTML and in the content fi
 ## Checks after an update
 
 - Check the layout on both a small phone and a wide screen. Test the menu, direct links to each page, browser back and forward navigation, and the résumé download.
-- Switch themes, follow a menu link, reload and use Back and Forward. The page and browser toolbar should keep the selected colours. Try the same steps on a phone. The site uses local storage when available, then falls back to session storage or the current tab’s navigation history. Older browsers that block storage and lack the Navigation API carry the choice in a theme parameter on internal links.
+- Start in light mode on Projects, visit Home and About, then select dark mode. Return to Home and open Education. Check that the page stays dark during the transition and after loading. Repeat in light mode, then try reload, Back and Forward. Check the theme button and browser toolbar too. Repeat on a phone and with browser storage blocked.
 - Tab through the controls. Open the project and photo dialogs with Enter, use the arrow keys to change images, and close with Escape.
 - Check that new photographs have alt text and that all external URLs work. Confirm the browser console shows no missing resources.
 - Set your operating system to reduce motion to check the static version of the transitions.

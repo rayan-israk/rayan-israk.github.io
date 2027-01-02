@@ -1,4 +1,4 @@
-// Runs in the head, before the page is painted. Keep the existing preference key.
+// Runs synchronously in the head, before the first paint.
 (() => {
   "use strict";
   const key = "rayan-theme";
@@ -8,13 +8,16 @@
   color.name = "theme-color";
   document.head.append(color);
   let toggle;
-  let useLinkFallback = false;
+
+  function valid(value) {
+    return value === "dark" || value === "light";
+  }
 
   function read(store) {
     try {
       const value = window[store].getItem(key);
-      if (value === "dark" || value === "light") return value;
-    } catch { /* A private or embedded browser can block the storage getter. */ }
+      if (valid(value)) return value;
+    } catch { /* Storage can be blocked even when reading. */ }
   }
 
   function save(store, theme) {
@@ -24,77 +27,100 @@
     } catch { return false; }
   }
 
-  // With both stores blocked, keep the selection in this tab's navigation state.
-  // An entry restored from the back/forward cache may have an older copy.
-  function rememberInTab(choice) {
+  // On Back and Forward the page we just left has the latest selection.
+  // A reload can instead use the current entry, even without web storage.
+  function tabTheme() {
     const nav = window.navigation;
-    if (nav?.activation && nav.currentEntry) {
-      const state = nav.currentEntry.getState();
-      if (state?.[key]?.changed !== choice.changed) {
-        nav.updateCurrentEntry({ state: { ...state, [key]: choice } });
-      }
-      return;
-    }
-
-    // Older browsers without storage or navigation state can use local links.
-    useLinkFallback = true;
-    const url = new URL(location.href);
-    url.searchParams.set("theme", choice.theme);
-    try { history.replaceState(history.state, "", url); } catch {}
+    const from = nav?.activation?.from?.getState()?.[key];
+    const here = nav?.currentEntry?.getState()?.[key];
+    const latest = (here?.changed || 0) > (from?.changed || 0) ? here : from || here;
+    if (valid(latest?.theme)) return latest.theme;
   }
 
-  // Capture before the transition starts, including links added inside dialogs.
-  document.addEventListener("click", event => {
-    if (!useLinkFallback) return;
-    const link = event.target.closest("a[href]");
-    if (!link || link.origin !== location.origin || !link.pathname.endsWith(".html") ||
-        link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
-    const target = new URL(link.href);
-    target.searchParams.set("theme", root.dataset.theme);
-    link.href = target.href;
-  }, true);
+  function savedTheme() {
+    return read("sessionStorage") || read("localStorage");
+  }
+
+  function initialTheme() {
+    const incoming = new URLSearchParams(location.search).get("theme");
+    if (valid(incoming)) return incoming;
+    const current = tabTheme();
+    if (current) return current;
+
+    // Older browsers only expose the current history entry. On Back/Forward,
+    // prefer the saved choice over a snapshot from an earlier visit.
+    const entry = history.state?.[key];
+    if (valid(entry) && performance.getEntriesByType("navigation")[0]?.type === "reload") return entry;
+    return savedTheme() || (valid(entry) ? entry : "dark");
+  }
+
+  function remember(theme) {
+    const url = new URL(location.href);
+    const nav = window.navigation;
+    const hasEntry = nav?.activation && nav.currentEntry;
+    try {
+      // Remove the one-use parameter without adding a Back button step.
+      if (url.searchParams.has("theme") || !hasEntry) {
+        url.searchParams.delete("theme");
+        const state = hasEntry ? history.state : { ...history.state, [key]: theme };
+        history.replaceState(state, "", url);
+      }
+      if (!hasEntry) return;
+      const state = nav.currentEntry.getState();
+      if (state?.[key]?.theme !== theme) {
+        nav.updateCurrentEntry({ state: { ...state, [key]: { theme, changed: Date.now() } } });
+      }
+    } catch { /* Links still carry the selection if history is restricted. */ }
+  }
+
+  function labelToggle() {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    toggle.setAttribute("aria-label", "Switch to " + next + " mode");
+  }
 
   function apply(theme) {
     root.dataset.theme = theme;
     scheme.content = theme;
     color.content = getComputedStyle(root).getPropertyValue("--page").trim();
-    if (toggle) {
-      toggle.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
-    }
+    if (toggle) labelToggle();
+    remember(theme);
   }
 
-  function restore() {
-    const saved = read("sessionStorage") || read("localStorage");
-    if (saved) return apply(saved);
+  apply(initialTheme());
 
-    const nav = window.navigation;
-    const here = nav?.currentEntry?.getState()?.[key];
-    const previous = nav?.activation?.from?.getState()?.[key];
-    const latest = (here?.changed || 0) > (previous?.changed || 0) ? here : previous;
-    const theme = latest?.theme || new URLSearchParams(location.search).get("theme");
-    apply(theme === "light" ? "light" : "dark");
-    if (theme === "light" || theme === "dark") rememberInTab(latest || { theme, changed: 0 });
+  // Carry the displayed theme even when storage appears writable but returns
+  // an old value on the next page. Capture links before the transition starts.
+  function carryTheme(event) {
+    if (event.defaultPrevented || event.button > 1 || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.origin !== location.origin || !link.pathname.endsWith(".html") ||
+        link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
+    const original = link.getAttribute("href");
+    const target = new URL(link.href);
+    target.searchParams.set("theme", root.dataset.theme);
+    link.href = target.href;
+    setTimeout(() => link.setAttribute("href", original), 0);
   }
+  document.addEventListener("click", carryTheme, true);
+  document.addEventListener("auxclick", carryTheme, true);
 
-  restore();
   document.addEventListener("DOMContentLoaded", () => {
     toggle = document.querySelector(".theme-toggle");
-    restore();
+    labelToggle();
     toggle.hidden = false;
-    toggle.addEventListener("click", () => {
+    toggle.addEventListener("click", event => {
+      // Ignore automatic clicks from scripts during page setup.
+      if (!event.isTrusted) return;
       const theme = root.dataset.theme === "light" ? "dark" : "light";
       apply(theme);
       if (save("localStorage", theme)) {
         try { sessionStorage.removeItem(key); } catch {}
-      } else if (!save("sessionStorage", theme)) {
-        rememberInTab({ theme, changed: Date.now() });
+      } else {
+        save("sessionStorage", theme);
       }
     });
   });
   window.addEventListener("pageshow", event => {
-    if (event.persisted) restore();
-  });
-  window.addEventListener("storage", event => {
-    if (event.key === key || event.key === null) restore();
+    if (event.persisted) apply(tabTheme() || savedTheme() || root.dataset.theme);
   });
 })();
