@@ -29,7 +29,7 @@ Open [the local site](http://127.0.0.1:3000/) in a browser. Stop the server with
 | Search and sharing text | Edit the title, description, author and Open Graph tags on each page. The Person JSON-LD lives in `index.html`. Add a canonical URL for each page when you know your public domain. |
 | Colours, typography and layout | [assets/css/style.css](assets/css/style.css). The two palettes are at the top. |
 | Logo | [assets/images/mark.svg](assets/images/mark.svg) supplies the Ri monogram in the header, footer and browser tab. When replacing it, update the version in the `?v=ri` suffix on all nine pages to refresh cached icons. |
-| Theme selection | [assets/js/theme.js](assets/js/theme.js) sets the theme before the first paint. Keep it immediately after the stylesheet in the head, without `defer` or `async`. When changing a script, update its version in all nine HTML files to refresh browser caches. |
+| Theme selection | [assets/js/theme.js](assets/js/theme.js) sets `data-rayan-mode` on the root element before the first paint. Keep the script immediately after the stylesheet in the head, without `defer` or `async`. When changing the theme, update the script and stylesheet versions on all nine pages to refresh browser caches. |
 | Kraków time and interactive controls | [assets/js/site.js](assets/js/site.js). The clock uses `Europe/Warsaw` and automatically follows daylight saving time. |
 
 ### Résumé and personal details
@@ -42,7 +42,7 @@ Every page has its own HTML file, heading and metadata. The header and footer li
 
 The site uses native cross-document View Transitions on supported browsers. Other browsers can use the short click fade in `initPageMotion()` in [site.js](assets/js/site.js). The shared entrance effects and timing are in the motion section at the end of [style.css](assets/css/style.css). The sky layer shifts slightly with a mouse or trackpad. Enabling reduced motion turns off the transitions, depth shift and decorative animation.
 
-The theme button saves your choice in local storage when possible, with session storage as a fallback. Each internal page link passes the visible theme to the next page using a temporary `?theme=dark` or `?theme=light` parameter. The destination applies it once and removes the parameter from the address bar. History entries also track the choice for reloads and Back or Forward. Changes in another tab do not recolour an open page.
+The theme button remembers your selection in local storage under `rayan-appearance`, with session storage and tab history as backups. Each press advances a revision number. On refresh or navigation, the latest selection wins over older history entries, old links and legacy `rayan-theme` preferences. A choice in another tab takes effect on your next page load. If neither storage nor navigation state can carry the choice, internal links pass a temporary theme parameter that the destination removes. No cookies or backend are needed.
 
 The star field is [assets/images/sky.webp](assets/images/sky.webp). Adjust `.sky` in the stylesheet to change its opacity or crop. The grid is a separate layer on `main::after` so it stays aligned as the sky moves.
 
@@ -99,8 +99,10 @@ Use relative paths like `assets/images/photo.webp` in HTML and in the content fi
 
 ## Checks after an update
 
+The optional [theme regression test](tests/test_theme.py) runs on a temporary local server in desktop and mobile Chromium. Run `python3 tests/test_theme.py` with Python Playwright and Chromium installed. To set up a test environment, run `python3 -m pip install playwright` and `python3 -m playwright install chromium` in a virtual environment. The website itself needs neither tool.
+
 - Check the layout on both a small phone and a wide screen. Test the menu, direct links to each page, browser back and forward navigation, and the résumé download.
-- Start in light mode on Projects, visit Home and About, then select dark mode. Return to Home and open Education. Check that the page stays dark during the transition and after loading. Repeat in light mode, then try reload, Back and Forward. Check the theme button and browser toolbar too. Repeat on a phone and with browser storage blocked.
+- Start in light mode on Projects, visit Home and About, then select dark mode. Refresh About, return to Home and open Education. Refresh again. Check that the page stays dark during the transition and after loading. Repeat in light mode, then try Back and Forward. Check the theme button and browser toolbar too. Repeat on a phone and with browser storage blocked.
 - Tab through the controls. Open the project and photo dialogs with Enter, use the arrow keys to change images, and close with Escape.
 - Check that new photographs have alt text and that all external URLs work. Confirm the browser console shows no missing resources.
 - Set your operating system to reduce motion to check the static version of the transitions.
